@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DevJobs | Find Your Next Role</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #f9f9f9; }
+        .job-card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .job-title { color: #007bff; margin-top: 0; }
+        .meta { color: #666; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <h1>Available Developer Jobs</h1>
+    <a href="{% url 'create_job' %}" style="display: inline-block; background: #007bff; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; margin-bottom: 20px;">+ Post a Job</a>
+    <hr>
+
+    {% for job in jobs %}
+        <div class="job-card">
+            <h2 class="job-title">{{ job.title }}</h2>
+            <h3>{{ job.company }} — <span class="meta">{{ job.location }}</span></h3>
+            <p>{{ job.description }}</p>
+            <p class="meta">Posted on: {{ job.date_posted|date:"F d, Y" }}</p>
+        </div>
+    {% empty %}
+        <p>No jobs posted yet!</p>
+    {% endfor %}
+
+</body>
+</html>
